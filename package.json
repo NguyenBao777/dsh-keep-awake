@@ -1,6 +1,6 @@
 {
   "name": "@elixir03/dsh-keep-awake",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness plugin that keeps the computer awake while an agent is running",
   "license": "MIT",
   "repository": {
@@ -37,7 +37,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.3.0-0"
+    "dsh": ">=0.2.0-0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -46,8 +46,8 @@
     "check:lib": "tsc -p tsconfig.build.json && git diff --exit-code -- lib"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.0",
-    "@deepseek-ai/schemastery": "^3.20.0"
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/schemastery": "^3.18.4"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.2.0",

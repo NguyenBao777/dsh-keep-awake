@@ -44,3 +44,4 @@ flowchart TD
 | 14/12/2026 | Lắng nghe sự kiện agent không định kiểu, chỉ peer-depend `cordis` và `schemastery` | Không ghim phiên bản `@deepseek-ai/dsh-agent`. |
 | 14/12/2026 | Đổi tên gói npm thành `@elixir03/dsh-keep-awake` | Tên `dsh-keep-awake` trên npm đã thuộc tác giả khác (`bearice`); cài bằng tên gói ngắn gọn trong Add plugin. |
 | 14/12/2026 | Dùng scope `@elixir03` | Khớp với tài khoản npm `elixir03` của user. |
+| 14/12/2026 | Hỗ trợ DSH từ 0.2.0 (`engines.dsh >=0.2.0-0`), bản 0.1.1 | Máy user chạy DSH 0.2.2-rc.3; `agent/status` và `agent/disposed` đã có từ 0.2.0-rc.1, test pass với cordis 4.0.4/4.1.0 và schemastery 3.18.4/3.19.0. |
