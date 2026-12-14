@@ -28,7 +28,9 @@
   - Bản 0.3.0 ở profile `desktop`: tiến trình helper `powershell.exe` (DshKeepAwake) đang chạy khi không có agent.
   - Lần ngủ cuối (Event 42, "System Idle") lúc 1:43 sáng = 18:43Z, trước khi có 0.3.0 (commit 258a38d lúc ~19:00Z). Sau đó không có lần ngủ nào; sự kiện lúc 2:02 và 3:25 là Windows Hello mở khóa (NgcIso), tức màn hình tắt + khóa, không phải ngủ.
   - Bản web của user dùng profile `remote` (không phải `web`), đang là 0.2.0 → cần cập nhật.
-  - Chưa chạy `powercfg /requests` bằng quyền Admin.
+  - Nhật ký 12 giờ (17:44 → 1:43 sáng, khi còn 0.2.0): cứ ~15,5 phút máy ngủ "System Idle", 8 giây sau bị thiết bị USB đánh thức, ~1 phút sau Wi-Fi ngắt (8003) và chỉ nối lại ở lần thức kế tiếp → bản web không vào được. Từ 1:43 sáng (đã có 0.3.0) không còn lần ngủ hay ngắt Wi-Fi nào.
+  - Chưa chạy `powercfg /requests` bằng quyền Admin. `Get-NetAdapterPowerManagement` lỗi 31 (có card mạng hỏng/ảo).
+  - Cần user kiểm chứng: khóa máy, truy cập web từ xa, rồi chạy lại lệnh xem nhật ký.
 
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
