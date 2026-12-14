@@ -28,8 +28,15 @@ export declare class ProcessInhibitor implements AwakeHold {
     private readonly spawnFn;
     private child;
     private readonly command;
+    private wanted;
+    private restartTimer;
+    private restartDelayMs;
     constructor(platform: NodeJS.Platform, options: InhibitOptions, logger: Logger, spawnFn?: Spawn);
     get active(): boolean;
     start(): void;
+    private spawnHelper;
     stop(): void;
+    /** Keep trying while the hold is wanted, so one helper failure does not let the machine sleep for good. */
+    private scheduleRestart;
+    private clearRestart;
 }
