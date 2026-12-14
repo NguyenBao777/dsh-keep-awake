@@ -39,7 +39,7 @@ export function buildInhibitCommand(platform: NodeJS.Platform, options: InhibitO
         args: [
           `--what=${options.keepDisplayAwake ? 'idle:sleep' : 'sleep'}`,
           '--who=dsh-keep-awake',
-          '--why=DeepSeek Harness agent is running',
+          '--why=DeepSeek Harness keep-awake is on',
           '--mode=block',
           'sh', '-c', `while kill -0 ${pid} 2>/dev/null; do sleep 5; done`,
         ],

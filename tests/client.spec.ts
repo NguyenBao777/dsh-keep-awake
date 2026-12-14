@@ -65,7 +65,7 @@ describe('client half', () => {
       form: fakeForm({ status: 'ready', value: { enabled: false } }), t,
     }))
     expect(html).toContain('Giữ máy tính luôn thức')
-    expect(html).toContain('Không cho máy tính ngủ khi agent đang chạy')
+    expect(html).toContain('Không cho máy tính ngủ khi DeepSeek Harness đang mở')
     expect(switchProps.checked).toBe(false)
     expect(switchProps.disabled).toBe(false)
     expect(switchProps.label).toBe('Giữ máy tính luôn thức')

@@ -14,15 +14,15 @@ const NS = 'keepAwake'
 const PACKAGE = '@elixir03/dsh-keep-awake'
 
 const dictionaries = {
-  en: { title: 'Keep computer awake', description: 'Prevent the computer from sleeping while an agent is running', error: 'Could not save this setting. Try again.' },
-  zh: { title: '保持电脑唤醒', description: '智能体运行时阻止电脑进入睡眠', error: '无法保存此设置，请重试。' },
-  ja: { title: 'コンピューターをスリープさせない', description: 'エージェントの実行中はコンピューターをスリープさせません', error: '設定を保存できませんでした。もう一度お試しください。' },
-  es: { title: 'Mantener el equipo activo', description: 'Evita que el equipo entre en suspensión mientras un agente se está ejecutando', error: 'No se pudo guardar este ajuste. Inténtalo de nuevo.' },
-  fr: { title: 'Garder l’ordinateur éveillé', description: 'Empêche la mise en veille de l’ordinateur pendant qu’un agent s’exécute', error: 'Impossible d’enregistrer ce réglage. Réessayez.' },
-  de: { title: 'Computer wach halten', description: 'Verhindert den Ruhezustand des Computers, solange ein Agent läuft', error: 'Die Einstellung konnte nicht gespeichert werden. Bitte erneut versuchen.' },
-  ru: { title: 'Не давать компьютеру засыпать', description: 'Компьютер не переходит в спящий режим, пока работает агент', error: 'Не удалось сохранить настройку. Попробуйте ещё раз.' },
-  pt: { title: 'Manter o computador ativo', description: 'Impede que o computador entre em suspensão enquanto um agente está em execução', error: 'Não foi possível salvar esta configuração. Tente novamente.' },
-  vi: { title: 'Giữ máy tính luôn thức', description: 'Không cho máy tính ngủ khi agent đang chạy', error: 'Không lưu được cài đặt. Hãy thử lại.' },
+  en: { title: 'Keep computer awake', description: 'Prevent the computer from sleeping while DeepSeek Harness is open', error: 'Could not save this setting. Try again.' },
+  zh: { title: '保持电脑唤醒', description: 'DeepSeek Harness 打开时阻止电脑进入睡眠', error: '无法保存此设置，请重试。' },
+  ja: { title: 'コンピューターをスリープさせない', description: 'DeepSeek Harness の起動中はコンピューターをスリープさせません', error: '設定を保存できませんでした。もう一度お試しください。' },
+  es: { title: 'Mantener el equipo activo', description: 'Evita que el equipo entre en suspensión mientras DeepSeek Harness está abierto', error: 'No se pudo guardar este ajuste. Inténtalo de nuevo.' },
+  fr: { title: 'Garder l’ordinateur éveillé', description: 'Empêche la mise en veille de l’ordinateur tant que DeepSeek Harness est ouvert', error: 'Impossible d’enregistrer ce réglage. Réessayez.' },
+  de: { title: 'Computer wach halten', description: 'Verhindert den Ruhezustand des Computers, solange DeepSeek Harness geöffnet ist', error: 'Die Einstellung konnte nicht gespeichert werden. Bitte erneut versuchen.' },
+  ru: { title: 'Не давать компьютеру засыпать', description: 'Компьютер не переходит в спящий режим, пока открыт DeepSeek Harness', error: 'Не удалось сохранить настройку. Попробуйте ещё раз.' },
+  pt: { title: 'Manter o computador ativo', description: 'Impede que o computador entre em suspensão enquanto o DeepSeek Harness estiver aberto', error: 'Não foi possível salvar esta configuração. Tente novamente.' },
+  vi: { title: 'Giữ máy tính luôn thức', description: 'Không cho máy tính ngủ khi DeepSeek Harness đang mở', error: 'Không lưu được cài đặt. Hãy thử lại.' },
 }
 
 // Same metrics as the built-in General rows (ui-settings-general).

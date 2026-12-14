@@ -17,6 +17,12 @@
   - Đã chạy thật trên DSH 0.2.2-rc.3 (cài từ tarball, mở web UI bằng Playwright): switch hiện, đổi ngôn ngữ đúng, tắt thì lưu `enabled: false`. Ảnh: `tests/reports/evidence/`.
   - Bài học: sửa `src/` phải `pnpm run build` và commit `lib/`; đã thêm test `tests/lib-sync.spec.ts` để bắt lỗi này.
 
+- Bản 0.3.0 (chưa publish): switch bật là giữ máy thức luôn, không cần agent chạy (giống Antigravity).
+  - `mode` được thay bằng `onlyWhileAgentRuns` (mặc định `false`); khoá `mode` cũ trong profile bị bỏ qua.
+  - Đã chạy thật trên DSH 0.2.2-rc.3 (`dsh web`, profile còn `mode: while-running`): helper chạy ngay khi mở, tắt/bật switch thì dừng/chạy lại. Ảnh: `tests/reports/evidence/general-switch-always-on.png`.
+  - Windows có Modern Standby: máy ngủ khi màn hình tắt dù đã chặn sleep → cần `keepDisplayAwake: true`. Chưa có switch riêng cho mục này trong giao diện (đã đề xuất, user chưa trả lời).
+  - User chạy bản web bằng tiến trình riêng (`dsh web`, profile `web`): phải cài plugin riêng cho profile đó.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 

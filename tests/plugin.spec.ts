@@ -18,8 +18,23 @@ function setup(config: Partial<plugin.Config>) {
 }
 
 describe('dsh-keep-awake plugin', () => {
-  it('holds while an agent is running (while-running mode)', async () => {
-    const { fiber, spawn, kill, emit } = setup({ releaseDelayMs: 0 })
+  it('holds from load by default, without any agent running', async () => {
+    const { fiber, spawn, kill } = setup({})
+    await fiber
+    expect(spawn).toHaveBeenCalledTimes(1)
+    await fiber.dispose()
+    expect(kill).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores a stale 0.2 `mode: while-running` saved in a profile', async () => {
+    const { fiber, spawn } = setup({ mode: 'while-running' } as never)
+    await fiber
+    expect(spawn).toHaveBeenCalledTimes(1)
+    await fiber.dispose()
+  })
+
+  it('holds only while an agent is running with onlyWhileAgentRuns', async () => {
+    const { fiber, spawn, kill, emit } = setup({ onlyWhileAgentRuns: true, releaseDelayMs: 0 })
     await fiber
     expect(spawn).not.toHaveBeenCalled()
     const agent = {}
@@ -31,17 +46,9 @@ describe('dsh-keep-awake plugin', () => {
   })
 
   it('releases when the plugin unloads', async () => {
-    const { fiber, kill, emit } = setup({ releaseDelayMs: 60_000 })
+    const { fiber, kill, emit } = setup({ onlyWhileAgentRuns: true, releaseDelayMs: 60_000 })
     await fiber
     emit('agent/status', { agent: {}, status: 'running' })
-    await fiber.dispose()
-    expect(kill).toHaveBeenCalledTimes(1)
-  })
-
-  it('holds for the whole plugin lifetime in always mode', async () => {
-    const { fiber, spawn, kill } = setup({ mode: 'always' })
-    await fiber
-    expect(spawn).toHaveBeenCalledTimes(1)
     await fiber.dispose()
     expect(kill).toHaveBeenCalledTimes(1)
   })
@@ -49,7 +56,7 @@ describe('dsh-keep-awake plugin', () => {
 
 describe('dsh-keep-awake switch', () => {
   it('does nothing while the switch is off', async () => {
-    const { fiber, spawn, emit } = setup({ enabled: false as never, releaseDelayMs: 0 })
+    const { fiber, spawn, emit } = setup({ enabled: false as never })
     await fiber
     emit('agent/status', { agent: {}, status: 'running' })
     expect(spawn).not.toHaveBeenCalled()
@@ -65,12 +72,11 @@ describe('dsh-keep-awake switch', () => {
     const fiber = ctx.plugin({
       name: plugin.name,
       apply: (c: Context) => plugin.apply(c, {
-        enabled: volatile, mode: 'while-running', keepDisplayAwake: false, releaseDelayMs: 0,
+        enabled: volatile, onlyWhileAgentRuns: false, keepDisplayAwake: false, releaseDelayMs: 0,
       }, { platform: 'darwin', spawn }),
     })
     await fiber
     const emit = ctx.emit.bind(ctx) as unknown as (name: string, payload: unknown) => void
-    emit('agent/status', { agent: {}, status: 'running' })
     expect(spawn).toHaveBeenCalledTimes(1)
     enabled = false
     emit('loader/volatile-update', [['enabled']])

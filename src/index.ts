@@ -14,17 +14,22 @@ export interface Config {
    * applies at once without reloading the plugin.
    */
   enabled: Volatile<boolean>
-  /** `while-running`: only while an agent is working. `always`: as long as the switch is on. */
-  mode: 'while-running' | 'always'
+  /**
+   * Off (default): hold for as long as the switch is on, like a desktop
+   * keep-awake toggle. On: hold only while an agent is working.
+   * Replaces the 0.2 `mode` key, so a stale `mode: while-running` saved in a
+   * profile no longer changes the behaviour.
+   */
+  onlyWhileAgentRuns: boolean
   /** Also keep the display on, not just prevent system sleep. */
   keepDisplayAwake: boolean
-  /** How long to keep holding after the last agent goes idle. */
+  /** With `onlyWhileAgentRuns`: how long to keep holding after the last agent goes idle. */
   releaseDelayMs: number
 }
 
 export const Config: Schema<Config> = Schema.object({
   enabled: Schema.boolean().default(true).volatile(),
-  mode: Schema.union(['while-running', 'always']).default('while-running'),
+  onlyWhileAgentRuns: Schema.boolean().default(false),
   keepDisplayAwake: Schema.boolean().default(false),
   releaseDelayMs: Schema.natural().default(60_000),
 }) as unknown as Schema<Config>
@@ -57,7 +62,7 @@ export function apply(ctx: Context, config: Config, internals: Internals = {}) {
 
   const controller = new AwakeController(inhibitor, {
     releaseDelayMs: config.releaseDelayMs,
-    always: config.mode === 'always',
+    always: !config.onlyWhileAgentRuns,
     enabled: readEnabled(config.enabled),
   })
   ctx.effect(() => () => controller.dispose())

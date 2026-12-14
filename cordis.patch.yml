@@ -2,6 +2,6 @@
     - id: keep-awake
       name: '@elixir03/dsh-keep-awake'
       config:
-        mode: while-running
+        onlyWhileAgentRuns: false
         keepDisplayAwake: false
         releaseDelayMs: 60000

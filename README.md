@@ -1,11 +1,12 @@
 # @elixir03/dsh-keep-awake
 
-Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): giữ máy tính không ngủ (sleep) trong lúc agent đang chạy, rồi tự nhả khi agent rảnh.
+Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): giữ máy tính không ngủ (sleep) suốt lúc DSH đang mở. Bật/tắt bằng một switch trong **Settings → General**, giống nút keep-awake của các app desktop.
 
 ## Cách hoạt động
 
-- Lắng nghe sự kiện `agent/status` (`running` ⇄ `idle`) và `agent/disposed` của dsh.
-- Khi có ít nhất một agent `running`, plugin chạy một tiến trình phụ của hệ điều hành để chặn sleep:
+- Switch bật (mặc định): plugin chạy ngay một tiến trình phụ của hệ điều hành để chặn sleep, không cần có agent nào đang chạy. Tắt switch thì nhả ngay.
+- Tuỳ chọn `onlyWhileAgentRuns: true`: chỉ giữ khi có agent `running` (theo sự kiện `agent/status`, `agent/disposed`).
+- Cơ chế chặn sleep:
 
   | Hệ điều hành | Cơ chế |
   | --- | --- |
@@ -13,7 +14,8 @@ Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (
   | Windows | PowerShell gọi `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED [\| ES_DISPLAY_REQUIRED])` |
   | Linux | `systemd-inhibit --what=sleep` (`idle:sleep` nếu giữ cả màn hình) |
 
-- Khi agent cuối cùng về `idle`, plugin chờ thêm `releaseDelayMs` rồi mới nhả, để khoảng nghỉ ngắn giữa các lượt không làm máy ngủ.
+- Với `onlyWhileAgentRuns`, khi agent cuối cùng về `idle`, plugin chờ thêm `releaseDelayMs` rồi mới nhả.
+- Windows có Modern Standby (`powercfg /a` báo "Standby (S0 Low Power Idle)"): máy vào chế độ ngủ ngay khi màn hình tắt, nên cần bật `keepDisplayAwake: true`.
 - Tiến trình phụ luôn theo dõi PID của dsh: nếu dsh bị crash, máy không bị kẹt ở trạng thái thức.
 - Nền tảng không hỗ trợ, hoặc không có lệnh phụ trợ (ví dụ Linux không có systemd): plugin ghi cảnh báo và không làm gì.
 
@@ -60,7 +62,7 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
   name: '@elixir03/dsh-keep-awake'
   config:
     enabled: true            # chính là switch trong Settings → General
-    mode: while-running      # while-running | always
+    onlyWhileAgentRuns: false # true: chỉ giữ khi có agent đang chạy
     keepDisplayAwake: false  # true: giữ cả màn hình sáng
     releaseDelayMs: 60000    # chờ bao lâu sau khi agent rảnh mới nhả
 ```
@@ -68,9 +70,9 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
 | Khoá | Mặc định | Ý nghĩa |
 | --- | --- | --- |
 | `enabled` | `true` | Switch trong Settings → General; đổi có hiệu lực ngay, không cần tải lại plugin. |
-| `mode` | `while-running` | `while-running`: chỉ giữ khi có agent đang chạy. `always`: giữ suốt thời gian plugin được nạp. |
+| `onlyWhileAgentRuns` | `false` | `false`: giữ suốt lúc switch bật. `true`: chỉ giữ khi có agent đang chạy. Thay cho khoá `mode` của bản 0.2 (khoá cũ bị bỏ qua). |
 | `keepDisplayAwake` | `false` | Giữ cả màn hình không tắt. Trên Linux, việc tắt/khoá màn hình còn tuỳ môi trường desktop. |
-| `releaseDelayMs` | `60000` | Thời gian chờ (ms) sau khi agent cuối cùng rảnh. |
+| `releaseDelayMs` | `60000` | Chỉ dùng với `onlyWhileAgentRuns`: thời gian chờ (ms) sau khi agent cuối cùng rảnh. |
 
 ## Phát triển
 
