@@ -39,7 +39,19 @@ NguyenBao777/dsh-keep-awake#develop
 
 Lưu ý: gói `dsh-keep-awake` (không có scope) trên npm là của tác giả khác, không phải gói này.
 
-## Cấu hình
+## Cách dùng
+
+Sau khi cài và bật, mở **Settings → General**, tìm dòng **Giữ máy tính luôn thức** (Keep computer awake) và bật/tắt bằng switch. Dòng này hiển thị theo ngôn ngữ đang chọn trong DeepSeek Harness (English, 中文, 日本語, Español, Français, Deutsch, Русский, Português; có sẵn bản tiếng Việt khi DSH hỗ trợ).
+
+- Bật (mặc định): máy không ngủ khi agent đang chạy; agent xong khoảng 1 phút thì nhả.
+- Tắt: nhả ngay, plugin không giữ máy thức nữa.
+
+Trạng thái switch được DSH lưu vào `cordis.patch.yml` của profile và giữ nguyên sau khi khởi động lại.
+
+## Cấu hình nâng cao
+
+Không cần cho việc dùng hằng ngày.
+
 
 Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, vì patch thay cả khối `config`):
 
@@ -47,6 +59,7 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
 - id: keep-awake
   name: '@elixir03/dsh-keep-awake'
   config:
+    enabled: true            # chính là switch trong Settings → General
     mode: while-running      # while-running | always
     keepDisplayAwake: false  # true: giữ cả màn hình sáng
     releaseDelayMs: 60000    # chờ bao lâu sau khi agent rảnh mới nhả
@@ -54,6 +67,7 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
 
 | Khoá | Mặc định | Ý nghĩa |
 | --- | --- | --- |
+| `enabled` | `true` | Switch trong Settings → General; đổi có hiệu lực ngay, không cần tải lại plugin. |
 | `mode` | `while-running` | `while-running`: chỉ giữ khi có agent đang chạy. `always`: giữ suốt thời gian plugin được nạp. |
 | `keepDisplayAwake` | `false` | Giữ cả màn hình không tắt. Trên Linux, việc tắt/khoá màn hình còn tuỳ môi trường desktop. |
 | `releaseDelayMs` | `60000` | Thời gian chờ (ms) sau khi agent cuối cùng rảnh. |
@@ -65,8 +79,10 @@ pnpm install
 pnpm test
 pnpm run type-check
 pnpm run build      # nhớ commit lại lib/ sau khi sửa src/
-pnpm run check:lib  # báo lỗi nếu lib/ chưa khớp src/
+pnpm run check:lib  # báo lỗi nếu lib/ chưa khớp src/ (pnpm test cũng kiểm tra điều này)
 ```
+
+Phần giao diện nằm ở `client/client.js`, viết tay theo định dạng gói lazy-CJS của DSH nên không cần build.
 
 Publish bản mới lên npm: tăng `version` trong `package.json`, build, commit `lib/`, rồi:
 

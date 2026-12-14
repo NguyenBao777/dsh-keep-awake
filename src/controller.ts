@@ -6,21 +6,37 @@ export interface AwakeHold {
 
 export type AgentStatus = 'idle' | 'running'
 
+export interface AwakeControllerOptions {
+  /** How long to keep holding after the last agent goes idle. */
+  releaseDelayMs: number
+  /** Hold whenever enabled, whether or not an agent is running. */
+  always?: boolean
+  /** Initial state of the user's on/off switch. */
+  enabled?: boolean
+}
+
 /**
- * Tracks which agents are running and holds the machine awake while at least
- * one is. Releasing is delayed by `releaseDelayMs` so short gaps between turns
- * (or a follow-up message typed right after a reply) do not let it sleep.
+ * Tracks which agents are running and holds the machine awake while the
+ * switch is on and at least one agent runs (or always, in `always` mode).
+ * Releasing after the last agent goes idle is delayed by `releaseDelayMs` so
+ * short gaps between turns do not let the machine sleep. Turning the switch
+ * off releases at once.
  */
 export class AwakeController {
   private readonly running = new Set<object>()
+  private readonly releaseDelayMs: number
+  private readonly always: boolean
   private releaseTimer: ReturnType<typeof setTimeout> | undefined
+  private enabled: boolean
   private holding = false
   private disposed = false
 
-  constructor(
-    private readonly hold: AwakeHold,
-    private readonly releaseDelayMs: number,
-  ) {}
+  constructor(private readonly hold: AwakeHold, options: AwakeControllerOptions) {
+    this.releaseDelayMs = options.releaseDelayMs
+    this.always = options.always ?? false
+    this.enabled = options.enabled ?? true
+    this.update()
+  }
 
   get isHolding(): boolean {
     return this.holding
@@ -38,19 +54,31 @@ export class AwakeController {
     this.update()
   }
 
+  setEnabled(enabled: boolean): void {
+    if (this.enabled === enabled) return
+    this.enabled = enabled
+    if (!enabled) {
+      this.clearReleaseTimer()
+      this.release()
+      return
+    }
+    this.update()
+  }
+
   dispose(): void {
     this.disposed = true
     this.running.clear()
     this.clearReleaseTimer()
-    if (this.holding) {
-      this.holding = false
-      this.hold.stop()
-    }
+    this.release()
+  }
+
+  private get wanted(): boolean {
+    return this.enabled && (this.always || this.running.size > 0)
   }
 
   private update(): void {
     if (this.disposed) return
-    if (this.running.size > 0) {
+    if (this.wanted) {
       this.clearReleaseTimer()
       if (!this.holding) {
         this.holding = true
@@ -65,14 +93,14 @@ export class AwakeController {
     }
     this.releaseTimer = setTimeout(() => {
       this.releaseTimer = undefined
-      this.release()
+      if (!this.wanted) this.release()
     }, this.releaseDelayMs)
     // Never keep the host process alive just to release the hold.
     this.releaseTimer.unref?.()
   }
 
   private release(): void {
-    if (this.running.size > 0 || !this.holding) return
+    if (!this.holding) return
     this.holding = false
     this.hold.stop()
   }

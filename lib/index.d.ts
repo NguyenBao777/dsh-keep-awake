@@ -1,11 +1,16 @@
-import type { Context } from '@deepseek-ai/cordis';
+import type { Context, Volatile } from '@deepseek-ai/cordis';
 import Schema from '@deepseek-ai/schemastery';
 import { type Spawn } from './inhibitor.js';
 export { AwakeController } from './controller.js';
 export { buildInhibitCommand, ProcessInhibitor } from './inhibitor.js';
 export declare const name = "dsh-keep-awake";
 export interface Config {
-    /** `while-running`: only while an agent is working. `always`: as long as the plugin is loaded. */
+    /**
+     * The on/off switch shown in Settings → General. Volatile, so flipping it
+     * applies at once without reloading the plugin.
+     */
+    enabled: Volatile<boolean>;
+    /** `while-running`: only while an agent is working. `always`: as long as the switch is on. */
     mode: 'while-running' | 'always';
     /** Also keep the display on, not just prevent system sleep. */
     keepDisplayAwake: boolean;

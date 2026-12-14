@@ -11,6 +11,12 @@
 - `lib/` đã build được commit, bỏ script `prepare`: dán link `https://github.com/NguyenBao777/dsh-keep-awake` vào Plugins → Add plugin là cài được, không cần cấp quyền chạy script. Đã thử `pnpm add <link>` và nạp plugin vào Cordis thành công.
 - Sau khi sửa `src/` phải `pnpm run build` và commit lại `lib/` (`pnpm run check:lib` để kiểm tra).
 
+- Bản 0.2.0 (chưa publish): switch "Keep computer awake" trong Settings → General.
+  - Host: trường volatile `enabled` (src/index.ts), `AwakeController.setEnabled` (src/controller.ts), nghe `loader/volatile-update`.
+  - Giao diện: `client/client.js` (định dạng lazy-CJS viết tay), đăng ký slot `settings.general.item` qua `configForms.whileServed(['keep-awake'])`, 9 ngôn ngữ.
+  - Đã chạy thật trên DSH 0.2.2-rc.3 (cài từ tarball, mở web UI bằng Playwright): switch hiện, đổi ngôn ngữ đúng, tắt thì lưu `enabled: false`. Ảnh: `tests/reports/evidence/`.
+  - Bài học: sửa `src/` phải `pnpm run build` và commit `lib/`; đã thêm test `tests/lib-sync.spec.ts` để bắt lỗi này.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
@@ -21,4 +27,5 @@
 - Có thể thêm CI (GitHub Actions) chạy type-check + test.
 - Bản 0.1.1 (đã publish, là `latest` trên npm): hạ yêu cầu xuống DSH >= 0.2.0 (user chạy 0.2.2-rc.3, bản 0.1.0 bị từ chối vì yêu cầu >= 0.3.0).
 - Phát hành bản mới: tăng `version` trong `package.json`, `pnpm run build`, commit `lib/`, push `develop`, rồi user chạy `npm.cmd publish` trên Windows (PowerShell chặn `npm.ps1`).
+- Cần user publish 0.2.0 (`npm.cmd publish`), sau đó trong app: Plugins → bấm vào plugin → mục Versions → Update (cài từ npm nên có nút Update; nếu không thấy thì Refresh, hoặc gỡ và cài lại).
 - Chưa kiểm chứng thực tế trên máy user rằng máy không sleep khi agent chạy (Windows: `powercfg /requests`).

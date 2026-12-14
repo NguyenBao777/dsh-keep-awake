@@ -46,3 +46,38 @@ describe('dsh-keep-awake plugin', () => {
     expect(kill).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('dsh-keep-awake switch', () => {
+  it('does nothing while the switch is off', async () => {
+    const { fiber, spawn, emit } = setup({ enabled: false as never, releaseDelayMs: 0 })
+    await fiber
+    emit('agent/status', { agent: {}, status: 'running' })
+    expect(spawn).not.toHaveBeenCalled()
+    await fiber.dispose()
+  })
+
+  it('follows the volatile switch when Loader reports an update', async () => {
+    let enabled = true
+    const volatile = { get: () => enabled }
+    const kill = vi.fn()
+    const spawn = vi.fn(() => Object.assign(new EventEmitter(), { kill }) as unknown as ChildProcess)
+    const ctx = new Context()
+    const fiber = ctx.plugin({
+      name: plugin.name,
+      apply: (c: Context) => plugin.apply(c, {
+        enabled: volatile, mode: 'while-running', keepDisplayAwake: false, releaseDelayMs: 0,
+      }, { platform: 'darwin', spawn }),
+    })
+    await fiber
+    const emit = ctx.emit.bind(ctx) as unknown as (name: string, payload: unknown) => void
+    emit('agent/status', { agent: {}, status: 'running' })
+    expect(spawn).toHaveBeenCalledTimes(1)
+    enabled = false
+    emit('loader/volatile-update', [['enabled']])
+    expect(kill).toHaveBeenCalledTimes(1)
+    enabled = true
+    emit('loader/volatile-update', [['enabled']])
+    expect(spawn).toHaveBeenCalledTimes(2)
+    await fiber.dispose()
+  })
+})

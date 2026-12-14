@@ -1,4 +1,4 @@
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context, Volatile } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
 import { AwakeController, type AgentStatus } from './controller.js'
 import { ProcessInhibitor, type Spawn } from './inhibitor.js'
@@ -9,7 +9,12 @@ export { buildInhibitCommand, ProcessInhibitor } from './inhibitor.js'
 export const name = 'dsh-keep-awake'
 
 export interface Config {
-  /** `while-running`: only while an agent is working. `always`: as long as the plugin is loaded. */
+  /**
+   * The on/off switch shown in Settings → General. Volatile, so flipping it
+   * applies at once without reloading the plugin.
+   */
+  enabled: Volatile<boolean>
+  /** `while-running`: only while an agent is working. `always`: as long as the switch is on. */
   mode: 'while-running' | 'always'
   /** Also keep the display on, not just prevent system sleep. */
   keepDisplayAwake: boolean
@@ -18,10 +23,11 @@ export interface Config {
 }
 
 export const Config: Schema<Config> = Schema.object({
+  enabled: Schema.boolean().default(true).volatile(),
   mode: Schema.union(['while-running', 'always']).default('while-running'),
   keepDisplayAwake: Schema.boolean().default(false),
   releaseDelayMs: Schema.natural().default(60_000),
-})
+}) as unknown as Schema<Config>
 
 interface AgentPayload {
   agent: object
@@ -34,6 +40,12 @@ export interface Internals {
   spawn?: Spawn
 }
 
+/** Read the switch; outside Loader a volatile field arrives as a plain value. */
+function readEnabled(value: Volatile<boolean> | boolean | undefined): boolean {
+  const current = typeof value === 'object' && value !== null && 'get' in value ? value.get() : value
+  return current !== false
+}
+
 export function apply(ctx: Context, config: Config, internals: Internals = {}) {
   const logger = ctx.logger(name)
   const inhibitor = new ProcessInhibitor(
@@ -43,22 +55,20 @@ export function apply(ctx: Context, config: Config, internals: Internals = {}) {
     internals.spawn,
   )
 
-  if (config.mode === 'always') {
-    ctx.effect(() => {
-      inhibitor.start()
-      return () => inhibitor.stop()
-    })
-    return
-  }
-
-  const controller = new AwakeController(inhibitor, config.releaseDelayMs)
+  const controller = new AwakeController(inhibitor, {
+    releaseDelayMs: config.releaseDelayMs,
+    always: config.mode === 'always',
+    enabled: readEnabled(config.enabled),
+  })
   ctx.effect(() => () => controller.dispose())
 
-  // `agent/status` and `agent/disposed` come from @deepseek-ai/dsh-agent. They
-  // are listened to untyped so this package does not pin that package version.
+  // `agent/status`, `agent/disposed` (@deepseek-ai/dsh-agent) and
+  // `loader/volatile-update` (Loader) are listened to untyped so this package
+  // does not pin those packages' versions.
   const on = ctx.on.bind(ctx) as unknown as (name: string, listener: (payload: AgentPayload) => void) => void
   on('agent/status', ({ agent, status }) => {
     if (status === 'running' || status === 'idle') controller.setStatus(agent, status)
   })
   on('agent/disposed', ({ agent }) => controller.remove(agent))
+  on('loader/volatile-update', () => controller.setEnabled(readEnabled(config.enabled)))
 }
