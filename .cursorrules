@@ -1,0 +1,20 @@
+# Cursor Rules
+
+You must strictly follow the coding skill directives defined in `.agents/skills/coding/SKILL.md`:
+1. Inspect files and dependencies before editing. Never assume existence of variables, methods, or packages.
+2. Follow the 5-step engineering process: Inspect -> Plan -> Implement -> Verify -> Report.
+3. Keep diffs minimal and surgical. Preserve comments, types, and existing conventions.
+4. Verify changes with tests and linters where available.
+5. Refer to `.agents/skills/coding/references/clean_code_checklist.md` for quality assurance.
+6. Proactively record approved user decisions and functional specifications into `docs/FRS.md` as instructed in `.agents/skills/document/SKILL.md`.
+7. Cover features with comprehensive testcases, automated with Playwright, capturing screenshot/video evidence in `tests/reports/evidence/` as instructed in `.agents/skills/testing/SKILL.md`.
+8. Auto-Handover Protocol: Always inspect `docs/HANDOVER.md` at the start of a session and automatically update `docs/HANDOVER.md` with current status, key decisions, and next steps upon completing tasks.
+9. Auto Conversation Naming by Ticket: When a ticket link is provided (e.g. GitLab work items/issues), automatically extract Assignee, Project Name, Issue ID, Title and prefix/rename conversation as `[user được assign issue][Tên dự án][Issue id] Title của issue`.
+10. Chronological Chat Logging: Automatically record all conversation exchanges into `histories/lich_su_tro_chuyen_<YYYY>_<MM>_<DD>_<IP_Address>.md` with context, ``<Gitlab username>: `"<nội dung>"` `` (wrapped in quotes and backticks for colored text), and `[<Agent>][<Model Name>]: <nội dung>`.
+11. Deploy Version & Backend Health Check: Every UI project must render a persistent bottom-left `VersionBadge` (`v<SemVer> · #<short_commit> · <HH:mm DD/MM>` injected automatically at build time). Whenever the project uses a Backend/API/BaaS, prepend a live Health Check dot (Green `#10B981` when `/health` or `/api/health` is healthy, Amber `#F59E0B` while checking, Red `#EF4444` when unreachable; omit fake green dots on pure static apps).
+12. CI/CD Pipeline Standard (FE & BE): When writing CI/CD for systems with both FE and BE (see `.agents/rules/cicd-pipeline.md`), enforce: (a) FE stages (`type-check` -> `fe-build` -> `fe-deploy`) and BE stages (`type-check` -> `be-build` -> `be-deploy`); (b) Auto-cancel older in-progress pipelines when a newer pipeline starts on the same branch; (c) Run only FE stages when only FE changes, only BE stages when only BE changes, and both when both change; (d) Skip build & deploy completely for documentation/Markdown-only commits (`docs/**`, `histories/**`, `*.md`, `.agents/**`, `.cursor/**`).
+13. Strict UI Content & Copywriting Hygiene: Strictly FORBIDDEN to put meaningless decorative emojis (`🚀`, `✨`, `🔥`, `💡`, `🤖`, etc.) or meaningless explanatory/marketing phrases (such as "100% tự động hóa bằng AI local", "miễn phí 100%") on the project UI. Use clean vector icons and concise functional labels on the UI; technical explanations are allowed ONLY in code comments (`// ...`, `/* ... */`).
+
+
+
+

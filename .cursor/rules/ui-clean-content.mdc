@@ -1,0 +1,24 @@
+---
+description: Cấm tuyệt đối chèn emoji vô nghĩa và các câu giải thích sáo rỗng (như "100% tự động hóa bằng AI local", "miễn phí 100%") lên giao diện UI dự án; chỉ cho phép giải thích trong code comment
+globs: *.tsx, *.jsx, *.vue, *.svelte, *.html, frontend/**, fe/**, src/**
+alwaysApply: true
+---
+
+# Strict UI Content & Copywriting Hygiene Rules
+
+Khi xây dựng hoặc chỉnh sửa giao diện người dùng (UI) cho bất kỳ dự án nào, Agent **BẮT BUỘC** tuân thủ nghiêm ngặt quy tắc làm sạch nội dung hiển thị (chi tiết tại [.agents/rules/ui-clean-content.md](.agents/rules/ui-clean-content.md)):
+
+## 1. Cấm Tuyệt Đối Emoji Vô Nghĩa Trên UI
+- **KHÔNG** chèn các emoji trang trí vô nghĩa (`🚀`, `✨`, `🔥`, `💡`, `🎉`, `⚡`, `🤖`...) vào tiêu đề, nút bấm, badge, bảng biểu, placeholder, toast hay bất kỳ phần tử UI nào.
+- Khi cần icon thị giác, chỉ sử dụng thư viện Vector/SVG Icon chuẩn của dự án (ví dụ: Lucide, Heroicons, Phosphor) hoặc chỉ báo CSS.
+
+## 2. Cấm Tuyệt Đối Các Câu Giải Thích / Khẩu Hiệu Vô Nghĩa Trên UI
+- **KHÔNG** tự ý thêm các câu mô tả, khẩu hiệu sáo rỗng hoặc vô nghĩa lên giao diện như:
+  - *"100% tự động hóa bằng AI local"*
+  - *"Miễn phí 100%"*
+  - *"Được tối ưu hóa bởi AI thông minh"*
+  - Các dòng subtitle/caption giải thích dài dòng không phục vụ trực tiếp thao tác nghiệp vụ.
+- Văn bản trên UI phải ngắn gọn, thực dụng, chuẩn thuật ngữ nghiệp vụ.
+
+## 3. Chỉ Cho Phép Trong Code Comment
+- Các ghi chú giải thích cơ chế hoạt động chỉ được phép đặt trong **code comment** (`// ...`, `/* ... */`), tuyệt đối không render ra giao diện người dùng.

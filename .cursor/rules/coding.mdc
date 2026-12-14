@@ -1,0 +1,21 @@
+---
+description: Tiêu chuẩn lập trình, quy trình 5 bước và nguyên tắc clean code
+globs: *
+alwaysApply: true
+---
+
+# Coding Standards & Procedures for Cursor
+
+Tuân thủ nghiêm ngặt quy trình lập trình chuẩn của dự án:
+
+1. **Khảo sát trước khi sửa (Inspect First)**: Không đoán cấu trúc file hoặc kiểu dữ liệu. Đọc file trước khi chỉnh sửa.
+2. **Quy trình 5 bước**:
+   - Bước 1: Khảo sát & Định vị mã nguồn.
+   - Bước 2: Thiết kế giải pháp, kiểm tra edge cases.
+   - Bước 3: Triển khai code chuẩn KISS, DRY, Single Responsibility.
+   - Bước 4: Kiểm chứng (linter, type check, test).
+   - Bước 5: Tóm tắt thay đổi và hướng dẫn kiểm tra.
+3. **Chi tiết đầy đủ**:
+   - Tham khảo hướng dẫn chính tại [.agents/skills/coding/SKILL.md](.agents/skills/coding/SKILL.md).
+   - Tham khảo checklist tại [.agents/skills/coding/references/clean_code_checklist.md](.agents/skills/coding/references/clean_code_checklist.md).
+   - Tham khảo quy trình test & debug tại [.agents/skills/coding/references/testing_and_debugging.md](.agents/skills/coding/references/testing_and_debugging.md).

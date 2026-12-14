@@ -1,0 +1,33 @@
+---
+description: Tự động nhận diện ticket và đổi tên cuộc trò chuyện theo chuẩn [user][dự án][id] title
+globs: *
+alwaysApply: true
+---
+
+# Ticket Naming & Auto Conversation Renaming Rules for Cursor
+
+Khi người dùng cung cấp đường dẫn ticket/issue (ví dụ: GitLab work items, GitLab issues, Jira, GitHub issue, v.v.):
+Ví dụ: `https://gitlab.elixirdev.click/hypersol/hypersol-bidz/-/work_items/3`
+
+## 1. Cơ Chế Thu Thập & Phân Tích Thông Tin
+- **user được assign issue**: Username hoặc Họ tên người được phân công (nếu chưa gán ai thì ghi `Unassigned`).
+- **Tên dự án**: Trích xuất slug repository/dự án từ URL (ví dụ: `hypersol-bidz`).
+- **Issue id**: Mã số định danh issue/work item (ví dụ: `#3` hoặc `3`).
+- **Title của issue**: Tiêu đề chính xác của ticket.
+
+## 2. Cấu Trúc Tên Chuẩn (Standard Naming Pattern)
+```text
+[user được assign issue][Tên dự án][Issue id] Title của issue
+```
+*Ví dụ*: `[alex.nguyen][hypersol-bidz][#3] Tích hợp luồng đấu giá Bidz`
+
+## 3. Hành Vi Bắt Buộc Của Agent
+1. **Hiển thị tiêu đề ngay lập tức**: Tại dòng đầu tiên của phản hồi đầu tiên sau khi nhận ticket, Agent PHẢI xuất tiêu đề chuẩn dưới dạng H1:
+   ```markdown
+   # 🎯 [user được assign issue][Tên dự án][Issue id] Title của issue
+   ```
+2. **Đổi tên cuộc trò chuyện / Gợi ý phiên chat**: Áp dụng hoặc đề xuất người dùng đổi tên phiên chat theo đúng format trên.
+3. **Đồng bộ ngữ cảnh**:
+   - Sử dụng thông tin ticket để đặt tên nhánh Git: `feature/<issue-id>-<slug-title>`.
+   - Đưa issue ID vào commit message: `[#<issue-id>] <commit message>`.
+   - Cập nhật mục tiêu phiên làm việc vào `docs/HANDOVER.md`.

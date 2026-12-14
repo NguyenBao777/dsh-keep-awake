@@ -1,0 +1,19 @@
+---
+description: Thiết kế test case, viết kịch bản Playwright E2E và thu thập video/ảnh evidence
+globs: tests/**, **/*.spec.ts, **/*.test.ts
+alwaysApply: false
+---
+
+# Testing & Playwright Evidence Rules for Cursor
+
+Khi viết kiểm thử hoặc thực hiện test cho các chức năng đang phát triển:
+
+1. **Thiết kế ma trận kịch bản (Test Matrix)**:
+   - Bao quát đủ 4 nhóm: Happy Path, Negative Path, Boundary & Edge Cases, UI/UX State.
+   - Tham khảo [Test Case Template](.agents/skills/testing/references/testcase_template.md).
+2. **Triển khai Playwright**:
+   - Sử dụng user-facing locators (`getByRole`, `getByLabel`, `getByTestId`).
+   - Bật quay video (`video: 'on'`) và chụp ảnh màn hình checkpoint (`page.screenshot`).
+   - Tham khảo [SKILL.md](.agents/skills/testing/SKILL.md) và [Evidence Guide](.agents/skills/testing/references/playwright_evidence_guide.md).
+3. **Báo cáo kiểm thử**:
+   - Lưu trữ tại `tests/reports/` kèm link ảnh (`.png`) và video (`.webm`) minh chứng.

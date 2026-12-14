@@ -1,0 +1,21 @@
+---
+description: Tự động nhận diện quyết định của user và cập nhật tài liệu FRS bài bản
+globs: docs/**, *.md
+alwaysApply: true
+---
+
+# Document & FRS Management Rules for Cursor
+
+Khi người dùng đưa ra quyết định, chốt phương án, hoặc thay đổi yêu cầu:
+
+1. **Chủ động bắt tín hiệu chốt**: Khi user xác nhận (chọn giải pháp, duyệt logic, chốt phạm vi), hãy chủ động ghi nhận hoặc đề xuất cập nhật vào `docs/FRS.md`.
+2. **Quy chuẩn FRS**:
+   - Tuân thủ cấu trúc tại [.agents/skills/document/SKILL.md](.agents/skills/document/SKILL.md).
+   - Sử dụng bảng (Tables), biểu đồ Mermaid, và Acceptance Criteria rõ ràng.
+   - Luôn cập nhật bảng Decisions Log để lưu vết lịch sử.
+3. **Mẫu tài liệu**:
+   - Tham khảo [FRS Template](.agents/skills/document/references/frs_template.md).
+   - Tham khảo [Decision Log Guide](.agents/skills/document/references/decision_log_guide.md).
+4. **Auto-Handover Protocol**:
+   - Đọc `docs/HANDOVER.md` khi bắt đầu session để khôi phục context.
+   - Tự động cập nhật `docs/HANDOVER.md` sau khi hoàn thành task để chuyển giao cho agent tiếp theo.

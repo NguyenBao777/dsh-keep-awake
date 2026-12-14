@@ -1,0 +1,26 @@
+---
+description: Quy chuẩn thiết kế CI/CD cho hệ thống Fullstack (FE & BE): tách stage, auto-cancel pipeline cũ, chạy theo phạm vi file sửa và bỏ qua deploy khi chỉ sửa tài liệu
+globs: .gitlab-ci.yml, .github/workflows/**, *ci*, *pipeline*
+alwaysApply: true
+---
+
+# CI/CD Pipeline Rules for Fullstack Systems (FE & BE)
+
+Khi thiết kế hoặc chỉnh sửa cấu hình CI/CD cho hệ thống có cả **Frontend (FE)** và **Backend (BE)**, Agent **BẮT BUỘC** tuân thủ 4 quy tắc cốt lõi sau (chi tiết xem tại [.agents/rules/cicd-pipeline.md](.agents/rules/cicd-pipeline.md)):
+
+## 1. Cấu Trúc Stage Chuẩn Cho FE & BE
+- **Luồng Frontend (FE)**: `type-check` (`fe-type-check`) -> `fe-build` -> `fe-deploy`.
+- **Luồng Backend (BE)**: `type-check` (`be-type-check`) -> `be-build` -> `be-deploy`.
+
+## 2. Tự Động Hủy Pipeline Cũ Khi Có Pipeline Mới (Auto-Cancel Redundant Pipelines)
+- Nếu 1 pipeline đang build dở mà có commit/pipeline mới trên cùng nhánh, **BẮT BUỘC** tự động cancel pipeline cũ và chạy cái mới để tiết kiệm thời gian deploy:
+  - **GitLab CI**: Khai báo `workflow: auto_cancel: on_new_commit: interruptible` và `default: interruptible: true`.
+  - **GitHub Actions**: Khai báo `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }`.
+
+## 3. Thực Thi Chọn Lọc Theo Phạm Vi Thay Đổi (Path-Based Execution)
+- **Chỉ đụng FE**: Chỉ chạy các stage của FE (`fe-type-check` -> `fe-build` -> `fe-deploy`).
+- **Chỉ đụng BE**: Chỉ chạy các stage của BE (`be-type-check` -> `be-build` -> `be-deploy`).
+- **Đụng cả FE và BE (hoặc thư mục dùng chung `shared/`)**: Chạy đồng thời cả 2 luồng FE và BE.
+
+## 4. Bỏ Qua Build & Deploy Khi Chỉ Sửa Tài Liệu (Skip Docs-Only Commits)
+- Nếu commit chỉ sửa các file tài liệu, ghi chú, lịch sử trò chuyện hoặc markdown không liên quan đến mã nguồn cần build (`docs/**`, `histories/**`, `*.md`, `.agents/**`, `.cursor/**`, `.cursorrules`), **KHÔNG** kích hoạt build hay deploy lại source code.

@@ -1,0 +1,46 @@
+---
+description: Tự động ghi lại lịch sử trò chuyện với user vào thư mục histories theo ngày và IP máy
+globs: *
+alwaysApply: true
+---
+
+# Chronological Chat Logging Rules (`histories/`)
+
+Mọi diễn biến trao đổi, lập luận phân tích, câu hỏi của người dùng và phản hồi của Agent trong phiên làm việc **BẮT BUỘC** phải được tự động ghi chép đầy đủ, theo trình tự thời gian vào thư mục `histories/`.
+
+## 1. Định Dạng Đường Dẫn & Tên File Bắt Buộc
+```text
+histories/lich_su_tro_chuyen_<YYYY>_<MM>_<DD>_<IP_Address>.md
+```
+- *Ví dụ*: `histories/lich_su_tro_chuyen_2026_10_14_192.168.0.56.md`
+- **Mục đích**: Đảm bảo khi nhiều thành viên làm việc đồng thời trên các máy tính khác nhau sẽ tách biệt theo ngày và địa chỉ IP máy nội bộ, tuyệt đối không bị xung đột (conflict) hoặc ghi đè (overwrite) lịch sử của nhau.
+
+## 2. Cách Thu Thập Thông Tin Định Danh
+- **Địa chỉ IP máy nội bộ (`<IP_Address>`)**: Lấy bằng lệnh `(Test-Connection -ComputerName (hostname) -Count 1).IPV4Address.IPAddressToString` hoặc `ipconfig` trong PowerShell.
+- **GitLab / Git Username (`<Gitlab username>`)**: Lấy bằng lệnh `git config user.name` (kèm `git config user.email` ghi ở phần thông tin chung đầu file).
+- **Agent & Model Name (`[<Agent>][<Model Name>]`)**: Xác định rõ công cụ AI (`Antigravity`, `Claude Code`, `Cursor`, `Codex`) và tên Model đang thực thi (ví dụ: `[Cursor][Claude 3.7 Sonnet]`, `[Antigravity][Gemini 4 Argon]`).
+
+## 3. Cấu Trúc Nội Dung Bắt Buộc Trong File Lịch Sử
+
+### 3.1. Phần Header của file (khi tạo mới trong ngày)
+```markdown
+# NHẬT KÝ LỊCH SỬ TRÒ CHUYỆN VÀ PHÂN TÍCH KỸ THUẬT
+- **Ngày thực hiện:** DD/MM/YYYY
+- **Địa chỉ IP máy nội bộ:** `<IP_Address>`
+- **Người thực hiện (GitLab/Git User):** `<Gitlab username>` (`<email>`)
+- **Vai trò:** Kỹ sư Trưởng / Pair Programming AI Architect
+```
+
+### 3.2. Cấu trúc mỗi mục trao đổi (Chronological Entry)
+````markdown
+## <Số thứ tự>. <TIÊU ĐỀ TÓM TẮT NGỮ CẢNH TRAO ĐỔI>
+- **Thời điểm:** HH:MM - DD/MM/YYYY
+- **Context trao đổi với user:** <Mô tả bối cảnh / mục tiêu cuộc trao đổi>
+
+<Gitlab username>: `"<nội dung câu hỏi / chỉ đạo của user>"`
+
+[<Agent>][<Model Name>]: <nội dung phản hồi, phân tích kỹ thuật, lập luận, kế hoạch và kết quả thực thi của Agent>
+````
+- **Lưu ý về màu sắc**: Nội dung user nói bắt buộc đặt trong dấu ngoặc kép kèm cặp dấu backtick `` `"<nội dung>"` `` (mỗi dòng bọc riêng nếu nhiều dòng) để hiển thị màu chữ vàng cam nổi bật (khác màu trắng của Agent) và cách 1 dòng trống trước phần trả lời của Agent.
+
+

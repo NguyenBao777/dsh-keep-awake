@@ -1,0 +1,26 @@
+---
+description: Bắt buộc hiển thị phiên bản deploy góc trái dưới màn hình và chấm xanh health check khi dự án có sử dụng backend
+globs: *
+alwaysApply: true
+---
+
+# Deploy Version Badge & Backend Health Check Rules
+
+Mọi dự án có giao diện người dùng (Frontend / Web / App UI) **BẮT BUỘC** tuân thủ quy chuẩn hiển thị phiên bản deploy và giám sát kết nối Backend:
+
+## 1. Nhãn Phiên Bản Deploy Góc Trái Dưới (`VersionBadge`)
+- Luôn gắn cố định tại **góc trái dưới màn hình** (`fixed bottom-2.5 left-3 z-50 pointer-events-none select-none`), không cản trở thao tác chuột/phím và không đè lên nội dung giao diện khác.
+- Tự động trích xuất tại thời điểm build (qua `vite.config.ts`, `next.config.*`, hoặc biến môi trường CI/CD như `VERCEL_GIT_COMMIT_SHA`, `CI_COMMIT_SHORT_SHA`, `GITHUB_SHA` fallback `git rev-parse --short HEAD`):
+  - `v<SemVer>` (từ `package.json`, chủ động tăng version khi phát hành tính năng mới)
+  - `#<short_commit_sha>` (7 ký tự)
+  - `<HH:mm DD/MM>` (giờ build theo múi giờ địa phương)
+
+## 2. Chấm Tròn Health Check Khi Dự Án Có Backend
+- **Dự án KHÔNG dùng Backend**: Chỉ hiển thị chuỗi phiên bản `v<version> · #<commit> · <HH:mm DD/MM>` (không đặt chấm xanh tĩnh giả).
+- **Dự án CÓ dùng Backend / API / Cloud DB (REST, GraphQL, Supabase, Firebase...)**:
+  - **BẮT BUỘC** hiển thị chấm tròn trạng thái thực tế ngay đầu nhãn phiên bản:
+    - **Chấm Xanh Lá (`#10B981`)**: Backend phản hồi `200 OK` (Healthy).
+    - **Chấm Vàng (`#F59E0B`, pulse)**: Đang kiểm tra kết nối (Checking).
+    - **Chấm Đỏ (`#EF4444` / `#F43F5E`)**: Mất kết nối Backend, timeout, hoặc lỗi `5xx` (Unhealthy).
+  - Nếu tự xây dựng Backend riêng, bắt buộc cung cấp sẵn endpoint nhẹ `GET /health` hoặc `GET /api/health` trả về `{ "status": "ok" }`.
+  - Frontend kiểm tra khi khởi chạy (`onMount`, timeout `5s`) và kiểm tra định kỳ nhẹ (`30s–60s` hoặc khi `visibilitychange` quay lại tab).
