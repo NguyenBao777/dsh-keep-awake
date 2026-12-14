@@ -41,6 +41,8 @@
 - Kết luận (15/12/2026): bản web của user đi qua Cloudflare Tunnel (service `cloudflared`, metrics tại 127.0.0.1:20241). Tunnel tự nối lại sau mỗi lần máy thức (201 lần register thành công, không lỗi). Nguyên nhân web mất kết nối = máy ngủ ("System Idle", 15 phút) khi còn bản 0.2.0. Lần ngủ cuối 1:43 sáng; sau khi có 0.3.x không còn lần ngủ nào.
 - Khi user báo lỗi lại: xin giờ xảy ra + kết quả `Invoke-WebRequest http://127.0.0.1:20241/ready` và sự kiện 42 gần nhất.
 
+- Lỗi 401 trên bản web (deepseekharness.elixirdev.click qua Cloudflare Tunnel, 1 replica): KHÔNG liên quan keep-awake. Nguyên nhân đã tái hiện bằng Chromium + DSH 0.2.2-rc.3 thật: cookie đăng nhập DSH là `SameSite=Strict`; mở link `?token=` từ trang khác (Gmail) → cookie được lưu nhưng không được gửi trong lượt điều hướng đó và các lần reload của nó → 401. Gõ địa chỉ trực tiếp (không token) → 200, reload → 200. Cách tránh: sau khi mở link một lần, mở lại bằng cách gõ địa chỉ / bookmark.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
