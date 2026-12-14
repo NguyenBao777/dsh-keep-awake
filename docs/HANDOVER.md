@@ -16,5 +16,6 @@
 
 ## Bước tiếp theo (Next Steps)
 - Chạy thử thật trên macOS / Windows / Linux desktop với dsh (container cloud không có systemd nên chưa kiểm được hành vi thật).
+- Gói npm đổi tên thành `@nguyenbao777/dsh-keep-awake` (tên `dsh-keep-awake` không scope đã thuộc tác giả `bearice`). Chưa publish: cần tài khoản npm của user chạy `npm publish`.
 - Nhánh chính là `develop` (không dùng `main`). Cần đổi default branch của repo sang `develop` trong GitHub Settings → Branches (agent không có quyền đổi).
 - Có thể thêm CI (GitHub Actions) chạy type-check + test.

@@ -1,4 +1,4 @@
-# dsh-keep-awake
+# @nguyenbao777/dsh-keep-awake
 
 Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): giữ máy tính không ngủ (sleep) trong lúc agent đang chạy, rồi tự nhả khi agent rảnh.
 
@@ -19,21 +19,25 @@ Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (
 
 ## Cài đặt
 
-Trong DeepSeek Harness: mở **Plugins** → **Add plugin**, dán link rồi bấm **Install**, sau đó **Enable now**:
+Trong DeepSeek Harness: mở **Plugins** → **Add plugin**, gõ tên gói rồi bấm **Install**, sau đó **Enable now**:
 
 ```text
-https://github.com/NguyenBao777/dsh-keep-awake
+@nguyenbao777/dsh-keep-awake
 ```
-
-Muốn cố định một phiên bản, thêm commit vào sau dấu `#`, ví dụ `https://github.com/NguyenBao777/dsh-keep-awake#644d9c5`.
 
 Hoặc dùng CLI:
 
 ```bash
-dsh plugin --profile default add github:NguyenBao777/dsh-keep-awake
+dsh plugin --profile default add @nguyenbao777/dsh-keep-awake
 ```
 
-Thư mục `lib/` đã build sẵn được commit trong repo, nên cài từ Git không cần chạy script build và không phải cấp quyền gì thêm.
+Cài thẳng từ GitHub (bản mới nhất trên nhánh `develop`, chưa publish):
+
+```text
+NguyenBao777/dsh-keep-awake#develop
+```
+
+Lưu ý: gói `dsh-keep-awake` (không có scope) trên npm là của tác giả khác, không phải gói này.
 
 ## Cấu hình
 
@@ -41,7 +45,7 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
 
 ```yaml
 - id: keep-awake
-  name: dsh-keep-awake
+  name: '@nguyenbao777/dsh-keep-awake'
   config:
     mode: while-running      # while-running | always
     keepDisplayAwake: false  # true: giữ cả màn hình sáng
@@ -62,6 +66,12 @@ pnpm test
 pnpm run type-check
 pnpm run build      # nhớ commit lại lib/ sau khi sửa src/
 pnpm run check:lib  # báo lỗi nếu lib/ chưa khớp src/
+```
+
+Publish bản mới lên npm: tăng `version` trong `package.json`, build, commit `lib/`, rồi:
+
+```bash
+npm publish
 ```
 
 Chạy thử với một bản dsh từ source:

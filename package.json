@@ -1,8 +1,16 @@
 {
-  "name": "dsh-keep-awake",
+  "name": "@nguyenbao777/dsh-keep-awake",
   "version": "0.1.0",
   "description": "DeepSeek Harness plugin that keeps the computer awake while an agent is running",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NguyenBao777/dsh-keep-awake.git"
+  },
+  "homepage": "https://github.com/NguyenBao777/dsh-keep-awake#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -47,10 +55,5 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/NguyenBao777/dsh-keep-awake.git"
-  },
-  "homepage": "https://github.com/NguyenBao777/dsh-keep-awake#readme"
+  }
 }

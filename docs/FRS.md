@@ -1,4 +1,4 @@
-# FRS — dsh-keep-awake
+# FRS — @nguyenbao777/dsh-keep-awake
 
 ## 1. Mục tiêu
 
@@ -42,3 +42,4 @@ flowchart TD
 | 14/12/2026 | Dùng tiến trình phụ của hệ điều hành, không thêm native addon | Không cần build native, chạy được trên cả 3 nền tảng. |
 | 14/12/2026 | Mặc định `while-running`, `releaseDelayMs = 60000`, không giữ màn hình | Ít ảnh hưởng nhất tới pin/màn hình; người dùng có thể đổi qua config. |
 | 14/12/2026 | Lắng nghe sự kiện agent không định kiểu, chỉ peer-depend `cordis` và `schemastery` | Không ghim phiên bản `@deepseek-ai/dsh-agent`. |
+| 14/12/2026 | Đổi tên gói npm thành `@nguyenbao777/dsh-keep-awake` | Tên `dsh-keep-awake` trên npm đã thuộc tác giả khác (`bearice`); cài bằng tên gói ngắn gọn trong Add plugin. |
