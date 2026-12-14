@@ -45,7 +45,7 @@ Lưu ý: gói `dsh-keep-awake` (không có scope) trên npm là của tác giả
 
 Sau khi cài và bật, mở **Settings → General**, tìm dòng **Giữ máy tính luôn thức** (Keep computer awake) và bật/tắt bằng switch. Dòng này hiển thị theo ngôn ngữ đang chọn trong DeepSeek Harness (English, 中文, 日本語, Español, Français, Deutsch, Русский, Português; có sẵn bản tiếng Việt khi DSH hỗ trợ).
 
-- Bật (mặc định): máy không ngủ khi agent đang chạy; agent xong khoảng 1 phút thì nhả.
+- Bật (mặc định): máy không ngủ suốt lúc DeepSeek Harness đang mở, có agent chạy hay không.
 - Tắt: nhả ngay, plugin không giữ máy thức nữa.
 
 Trạng thái switch được DSH lưu vào `cordis.patch.yml` của profile và giữ nguyên sau khi khởi động lại.

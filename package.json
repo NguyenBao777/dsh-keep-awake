@@ -1,7 +1,7 @@
 {
   "name": "@elixir03/dsh-keep-awake",
-  "version": "0.3.0",
-  "description": "DeepSeek Harness plugin that keeps the computer awake while an agent is running",
+  "version": "0.3.1",
+  "description": "DeepSeek Harness plugin that keeps the computer awake while the switch is on",
   "license": "MIT",
   "repository": {
     "type": "git",
