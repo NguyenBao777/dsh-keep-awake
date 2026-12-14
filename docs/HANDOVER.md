@@ -38,6 +38,9 @@
 - Nhật ký 1:40 → ~5:45 sáng 15/12 (máy user): KHÔNG có lần ngủ nào sau 1:43; helper PID 10484 chạy liên tục từ 02:04:54. Bản web mất kết nối vì Wi-Fi bị ngắt lúc 05:40:21 (8003, "policy disabling auto connect on this interface") và không tự nối lại — lỗi mạng, không phải máy ngủ. Đang chờ user gửi `netsh wlan show profile name="PHOENIX"`, `Get-NetAdapter`, `netsh wlan show interfaces`.
 - Cài đặt ngủ: Sleep after AC 15 phút / DC 10 phút, Hibernate after 3 giờ.
 
+- Kết luận (15/12/2026): bản web của user đi qua Cloudflare Tunnel (service `cloudflared`, metrics tại 127.0.0.1:20241). Tunnel tự nối lại sau mỗi lần máy thức (201 lần register thành công, không lỗi). Nguyên nhân web mất kết nối = máy ngủ ("System Idle", 15 phút) khi còn bản 0.2.0. Lần ngủ cuối 1:43 sáng; sau khi có 0.3.x không còn lần ngủ nào.
+- Khi user báo lỗi lại: xin giờ xảy ra + kết quả `Invoke-WebRequest http://127.0.0.1:20241/ready` và sự kiện 42 gần nhất.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
