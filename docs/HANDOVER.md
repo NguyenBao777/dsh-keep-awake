@@ -32,10 +32,8 @@
   - Chưa chạy `powercfg /requests` bằng quyền Admin. `Get-NetAdapterPowerManagement` lỗi 31 (có card mạng hỏng/ảo).
   - Cần user kiểm chứng: khóa máy, truy cập web từ xa, rồi chạy lại lệnh xem nhật ký.
 
-- Bản 0.3.2: sửa lỗi helper Windows "chạy mà không giữ". Script cũ gặp lỗi Add-Type/SetThreadExecutionState vẫn lặp chờ, stderr bị bỏ → tiến trình còn nhưng không giữ gì. Đã chứng minh bằng PowerShell 7.4 thật (script cũ lặp tới timeout; script mới thoát code 1 kèm lỗi).
-  - Mới: `$ErrorActionPreference='Stop'`, kiểm tra giá trị trả về, stderr ghi vào log DSH, tự khởi động lại helper (30 s, gấp đôi tới 5 phút) khi switch còn bật.
-  - Đã kiểm chứng trên máy user (15/12/2026): Add-Type + SetThreadExecutionState chạy được (trả về 2147483648); `powercfg /requests` (Admin) có `powershell.exe` trong mục SYSTEM khi DSH mở → plugin 0.3.x đang giữ máy thức trên Windows thật.
-  - 0.3.2 chưa publish (chỉ là gia cố, không bắt buộc). Profile `remote` của user còn 0.2.0.
+- Đã kiểm chứng trên máy user (15/12/2026): Add-Type + SetThreadExecutionState chạy được (trả về 2147483648); `powercfg /requests` (Admin) có `powershell.exe` trong mục SYSTEM khi DSH mở → plugin 0.3.x đang giữ máy thức trên Windows thật.
+- Bản 0.3.2 (helper tự khởi động lại, ghi stderr) đã bị gỡ (git revert) theo yêu cầu user: không tự thêm/thay đổi tính năng khi user chưa chốt. Bản hiện tại là 0.3.1. Profile `remote` của user còn 0.2.0.
 
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
