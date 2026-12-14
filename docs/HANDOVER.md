@@ -8,11 +8,13 @@
   - `src/index.ts`: plugin Cordis, schema config, lắng nghe `agent/status` và `agent/disposed`.
   - `cordis.patch.yml`, `package.json` (`dsh.bundle`), `README.md`, `docs/FRS.md`.
   - 17 unit test (vitest) pass; type-check và build pass.
+- `lib/` đã build được commit, bỏ script `prepare`: dán link `https://github.com/NguyenBao777/dsh-keep-awake` vào Plugins → Add plugin là cài được, không cần cấp quyền chạy script. Đã thử `pnpm add <link>` và nạp plugin vào Cordis thành công.
+- Sau khi sửa `src/` phải `pnpm run build` và commit lại `lib/` (`pnpm run check:lib` để kiểm tra).
 
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
 ## Bước tiếp theo (Next Steps)
 - Chạy thử thật trên macOS / Windows / Linux desktop với dsh (container cloud không có systemd nên chưa kiểm được hành vi thật).
-- Quyết định publish lên npm hay chỉ cài từ GitHub.
+- Merge nhánh `claude/exciting-ride-dzzd1m` vào `main` và đổi default branch của repo sang `main` (hiện default branch là nhánh claude).
 - Có thể thêm CI (GitHub Actions) chạy type-check + test.

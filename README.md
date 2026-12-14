@@ -25,7 +25,7 @@ Trong DeepSeek Harness: mở **Plugins** → **Add plugin**, dán link rồi b�
 https://github.com/NguyenBao777/dsh-keep-awake
 ```
 
-Muốn cố định một phiên bản, thêm commit hoặc tag vào sau dấu `#`, ví dụ `https://github.com/NguyenBao777/dsh-keep-awake#v0.1.0`.
+Muốn cố định một phiên bản, thêm commit vào sau dấu `#`, ví dụ `https://github.com/NguyenBao777/dsh-keep-awake#644d9c5`.
 
 Hoặc dùng CLI:
 
