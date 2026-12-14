@@ -16,5 +16,5 @@
 
 ## Bước tiếp theo (Next Steps)
 - Chạy thử thật trên macOS / Windows / Linux desktop với dsh (container cloud không có systemd nên chưa kiểm được hành vi thật).
-- Merge nhánh `claude/exciting-ride-dzzd1m` vào `main` và đổi default branch của repo sang `main` (hiện default branch là nhánh claude).
+- Nhánh chính là `develop` (không dùng `main`). Cần đổi default branch của repo sang `develop` trong GitHub Settings → Branches (agent không có quyền đổi).
 - Có thể thêm CI (GitHub Actions) chạy type-check + test.
