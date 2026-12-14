@@ -23,6 +23,13 @@
   - Windows có Modern Standby: máy ngủ khi màn hình tắt dù đã chặn sleep → cần `keepDisplayAwake: true`. Chưa có switch riêng cho mục này trong giao diện (đã đề xuất, user chưa trả lời).
   - User chạy bản web bằng tiến trình riêng (`dsh web`, profile `web`): phải cài plugin riêng cho profile đó.
 
+- Kết quả chẩn đoán trên máy user (Windows, UTC+7, 15/12/2026):
+  - Máy dùng S3, KHÔNG phải Modern Standby → giả thuyết Modern Standby trước đó sai.
+  - Bản 0.3.0 ở profile `desktop`: tiến trình helper `powershell.exe` (DshKeepAwake) đang chạy khi không có agent.
+  - Lần ngủ cuối (Event 42, "System Idle") lúc 1:43 sáng = 18:43Z, trước khi có 0.3.0 (commit 258a38d lúc ~19:00Z). Sau đó không có lần ngủ nào; sự kiện lúc 2:02 và 3:25 là Windows Hello mở khóa (NgcIso), tức màn hình tắt + khóa, không phải ngủ.
+  - Bản web của user dùng profile `remote` (không phải `web`), đang là 0.2.0 → cần cập nhật.
+  - Chưa chạy `powercfg /requests` bằng quyền Admin.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
