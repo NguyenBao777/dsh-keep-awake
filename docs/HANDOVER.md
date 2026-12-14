@@ -16,6 +16,8 @@
 
 ## Bước tiếp theo (Next Steps)
 - Chạy thử thật trên macOS / Windows / Linux desktop với dsh (container cloud không có systemd nên chưa kiểm được hành vi thật).
-- Gói npm có tên `@elixir03/dsh-keep-awake` (tên `dsh-keep-awake` không scope đã thuộc tác giả `bearice`). Chưa publish: cần đăng nhập npm bằng tài khoản `elixir03` rồi chạy `npm publish`.
+- Gói npm có tên `@elixir03/dsh-keep-awake` (tên `dsh-keep-awake` không scope đã thuộc tác giả `bearice`). Đã publish bản 0.1.0 lên npm (14/12/2026) bằng tài khoản `elixir03` (cần 2FA khi publish). Cài bằng cách gõ `@elixir03/dsh-keep-awake` trong Plugins → Add plugin.
 - Nhánh chính là `develop` (không dùng `main`). Cần đổi default branch của repo sang `develop` trong GitHub Settings → Branches (agent không có quyền đổi).
 - Có thể thêm CI (GitHub Actions) chạy type-check + test.
+- Phát hành bản mới: tăng `version` trong `package.json`, `pnpm run build`, commit `lib/`, push `develop`, rồi user chạy `npm.cmd publish` trên Windows (PowerShell chặn `npm.ps1`).
+- Chưa kiểm chứng thực tế trên máy user rằng máy không sleep khi agent chạy (Windows: `powercfg /requests`).
