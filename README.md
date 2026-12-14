@@ -19,30 +19,21 @@ Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (
 
 ## Cài đặt
 
-Từ npm (sau khi publish):
+Trong DeepSeek Harness: mở **Plugins** → **Add plugin**, dán link rồi bấm **Install**, sau đó **Enable now**:
 
-```bash
-dsh plugin --profile default add dsh-keep-awake
+```text
+https://github.com/NguyenBao777/dsh-keep-awake
 ```
 
-Từ GitHub (cần cho phép chạy script `prepare` để build):
+Muốn cố định một phiên bản, thêm commit hoặc tag vào sau dấu `#`, ví dụ `https://github.com/NguyenBao777/dsh-keep-awake#v0.1.0`.
+
+Hoặc dùng CLI:
 
 ```bash
 dsh plugin --profile default add github:NguyenBao777/dsh-keep-awake
 ```
 
-Lần `add` đầu sẽ báo lỗi build; thêm vào `pnpm-workspace.yaml` của profile:
-
-```yaml
-allowBuilds:
-  dsh-keep-awake: true
-```
-
-rồi chạy lại lệnh `add`. Kiểm tra layer đã được nạp:
-
-```bash
-dsh --profile default --dump-config
-```
+Thư mục `lib/` đã build sẵn được commit trong repo, nên cài từ Git không cần chạy script build và không phải cấp quyền gì thêm.
 
 ## Cấu hình
 
@@ -69,7 +60,8 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
 pnpm install
 pnpm test
 pnpm run type-check
-pnpm run build
+pnpm run build      # nhớ commit lại lib/ sau khi sửa src/
+pnpm run check:lib  # báo lỗi nếu lib/ chưa khớp src/
 ```
 
 Chạy thử với một bản dsh từ source:

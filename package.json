@@ -33,9 +33,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepare": "tsc -p tsconfig.build.json",
     "type-check": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:lib": "tsc -p tsconfig.build.json && git diff --exit-code -- lib"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.2.0",
@@ -47,5 +47,10 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NguyenBao777/dsh-keep-awake.git"
+  },
+  "homepage": "https://github.com/NguyenBao777/dsh-keep-awake#readme"
 }
