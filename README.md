@@ -1,4 +1,4 @@
-# @nguyenbao777/dsh-keep-awake
+# @elixir03/dsh-keep-awake
 
 Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh): giữ máy tính không ngủ (sleep) trong lúc agent đang chạy, rồi tự nhả khi agent rảnh.
 
@@ -22,13 +22,13 @@ Plugin cho [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (
 Trong DeepSeek Harness: mở **Plugins** → **Add plugin**, gõ tên gói rồi bấm **Install**, sau đó **Enable now**:
 
 ```text
-@nguyenbao777/dsh-keep-awake
+@elixir03/dsh-keep-awake
 ```
 
 Hoặc dùng CLI:
 
 ```bash
-dsh plugin --profile default add @nguyenbao777/dsh-keep-awake
+dsh plugin --profile default add @elixir03/dsh-keep-awake
 ```
 
 Cài thẳng từ GitHub (bản mới nhất trên nhánh `develop`, chưa publish):
@@ -45,7 +45,7 @@ Ghi đè trong `cordis.patch.yml` của profile (phải ghi đủ các khoá, v�
 
 ```yaml
 - id: keep-awake
-  name: '@nguyenbao777/dsh-keep-awake'
+  name: '@elixir03/dsh-keep-awake'
   config:
     mode: while-running      # while-running | always
     keepDisplayAwake: false  # true: giữ cả màn hình sáng

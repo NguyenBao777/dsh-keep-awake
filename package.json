@@ -1,5 +1,5 @@
 {
-  "name": "@nguyenbao777/dsh-keep-awake",
+  "name": "@elixir03/dsh-keep-awake",
   "version": "0.1.0",
   "description": "DeepSeek Harness plugin that keeps the computer awake while an agent is running",
   "license": "MIT",

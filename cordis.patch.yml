@@ -1,6 +1,6 @@
 - insert:
     - id: keep-awake
-      name: '@nguyenbao777/dsh-keep-awake'
+      name: '@elixir03/dsh-keep-awake'
       config:
         mode: while-running
         keepDisplayAwake: false
