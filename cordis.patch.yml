@@ -1,0 +1,7 @@
+- insert:
+    - id: keep-awake
+      name: dsh-keep-awake
+      config:
+        mode: while-running
+        keepDisplayAwake: false
+        releaseDelayMs: 60000

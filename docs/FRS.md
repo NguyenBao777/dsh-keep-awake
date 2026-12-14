@@ -1,0 +1,44 @@
+# FRS — dsh-keep-awake
+
+## 1. Mục tiêu
+
+Plugin cho DeepSeek Harness (dsh) giữ máy tính không sleep trong lúc agent làm việc, để các tác vụ dài không bị ngắt khi người dùng rời máy.
+
+## 2. Yêu cầu chức năng
+
+| Mã | Yêu cầu |
+| --- | --- |
+| FR-1 | Khi có ít nhất một agent ở trạng thái `running`, máy không được sleep. |
+| FR-2 | Khi agent cuối cùng về `idle` (hoặc bị huỷ), sau `releaseDelayMs` thì nhả, cho phép máy sleep bình thường. |
+| FR-3 | Agent chạy lại trong thời gian chờ thì tiếp tục giữ, không nhả rồi giữ lại. |
+| FR-4 | Chế độ `always`: giữ suốt thời gian plugin được nạp. |
+| FR-5 | Tuỳ chọn `keepDisplayAwake` giữ cả màn hình sáng. |
+| FR-6 | Gỡ/tắt plugin thì nhả ngay. dsh crash thì tiến trình phụ tự thoát (theo dõi PID). |
+| FR-7 | Hỗ trợ macOS, Windows, Linux (systemd). Nền tảng khác: cảnh báo một lần, không làm gì. |
+
+## 3. Luồng xử lý
+
+```mermaid
+flowchart TD
+  A[agent/status running] --> B{Đang giữ?}
+  B -- Chưa --> C[Chạy tiến trình chặn sleep]
+  B -- Rồi --> D[Huỷ hẹn giờ nhả nếu có]
+  E[agent/status idle / agent/disposed] --> F{Còn agent running?}
+  F -- Còn --> G[Giữ tiếp]
+  F -- Hết --> H[Hẹn giờ releaseDelayMs]
+  H --> I[Dừng tiến trình chặn sleep]
+```
+
+## 4. Tiêu chí chấp nhận
+
+- Unit test cho bộ đếm agent, hẹn giờ nhả, lệnh theo từng hệ điều hành và vòng đời plugin trên Cordis thật đều pass.
+- Gói npm chỉ chứa `lib/`, `cordis.patch.yml`, `package.json`.
+
+## 5. Decision Log
+
+| Ngày | Quyết định | Lý do |
+| --- | --- | --- |
+| 14/12/2026 | Dùng `agent/status` thay vì `session/event` `turn/*` | `agent/status` báo đúng `running`/`idle` của driver, gồm cả trường hợp hàng đợi. |
+| 14/12/2026 | Dùng tiến trình phụ của hệ điều hành, không thêm native addon | Không cần build native, chạy được trên cả 3 nền tảng. |
+| 14/12/2026 | Mặc định `while-running`, `releaseDelayMs = 60000`, không giữ màn hình | Ít ảnh hưởng nhất tới pin/màn hình; người dùng có thể đổi qua config. |
+| 14/12/2026 | Lắng nghe sự kiện agent không định kiểu, chỉ peer-depend `cordis` và `schemastery` | Không ghim phiên bản `@deepseek-ai/dsh-agent`. |
