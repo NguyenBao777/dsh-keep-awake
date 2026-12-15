@@ -47,6 +47,8 @@
 - `@elixir03/dsh-browser-playwright` 0.1.0 đã được user publish lên npm (15/12/2026).
 - Plugin mới `@elixir03/dsh-remote-web` 0.1.0 (user đã duyệt, có gửi mail): thay icon/tiến trình `dsh web` riêng của user. Chạy trong app desktop, mở cổng cố định `127.0.0.1:3080` cho cloudflared (đổi Host/Origin cùng nguồn sang loopback), gửi mail link đăng nhập mỗi lần mở app qua SMTP Gmail, công tắc "Truy cập từ xa" ở Settings → General. Link mở từ mail được "nảy" lại cùng nguồn nên không còn 401 do cookie SameSite=Strict. Mã nguồn ở repo private `NguyenBao777/dsh-remote-control` (nhánh `develop`, mặc định); tên gói npm vẫn là `@elixir03/dsh-remote-web`. Chờ user publish. Đã test: 5 unit test, E2E Chromium với DSH 0.2.2-rc.3 thật (401 khi chưa đăng nhập, link từ trang khác → 200, reload 200, websocket ổn, cross-site → 403, công tắc tắt/mở cổng, mail tới SMTP giả). Chưa test trên Windows/app desktop thật/Gmail thật.
 
+- Kiểm tra DSH 0.3.0-rc.2 (15/12/2026, user có máy mới cài bản này): keep-awake 0.3.0 cài + chạy được (hàng General hiện, helper chạy); browser-playwright 0.1.0 cài được (engines `<0.3.0` vẫn nhận bản rc, sẽ bị chặn khi ra 0.3.0 chính thức; chức năng chưa thử với model); video-director 0.1.0 bị từ chối (engines khóa đúng 0.2.2-rc.3); remote-web phải sửa (0.3 bỏ `connection.authenticatedUrl`, link lấy qua event `webserver/entry-url`, đợi plugin token khởi động) — đã sửa, test E2E pass trên 0.3.0-rc.2, push `dsh-remote-control`.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
