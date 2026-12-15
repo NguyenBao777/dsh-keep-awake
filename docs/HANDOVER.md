@@ -52,7 +52,7 @@
 - Trạng thái 15/12/2026 cuối ngày:
   - `@elixir03/dsh-remote-control` 0.1.0 ĐÃ publish (repo `NguyenBao777/dsh-remote-control`, `develop` @ `15ba4cc`): form cấu hình trong Settings → General, mọi field volatile, chạy DSH 0.2.2-rc.3 + 0.3.0-rc.2.
   - `@elixir03/dsh-video-director` 0.2.0 (DSH 0.3.0-rc.2) đã push `develop` @ `15ea758` (đã merge 0.1.1 sửa title bar Windows của phiên khác); user đang build/publish. Máy DSH 0.2.2 dùng 0.1.1.
-  - `@elixir03/dsh-browser-playwright` 0.2.0 (deps 0.3.0-rc.2, engines `>=0.3.0-0 <0.4.0`) chỉ có ở scratchpad, CHƯA có repo — đã hỏi user có tạo repo `dsh-browser-playwright` không, chưa trả lời.
+  - `@elixir03/dsh-browser-playwright` 0.2.0 (deps 0.3.0-rc.2, engines `>=0.3.0-0 <0.4.0`) ở repo private `NguyenBao777/dsh-browser-playwright` (`develop` @ `58d39a9`; commit trước là bản 0.1.0 cho DSH 0.2.2). Chờ user publish.
 - VIỆC TIẾP THEO (user yêu cầu, làm khi quota reset): viết lại remote-control bằng TypeScript cho đồng bộ keep-awake:
   - `src/*.ts` (index, proxy, mail) build ra `lib/` bằng `tsc` (giống keep-awake: `tsconfig.build.json`, script `build`, `type-check`, `check:lib`), commit `lib/`.
   - Giữ nguyên hành vi + API config (id `remote-control`, các field volatile), giữ `client/client.js` viết tay.
