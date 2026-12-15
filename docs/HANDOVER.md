@@ -45,6 +45,7 @@
 
 - Repo riêng `NguyenBao777/dsh-video-director` (private, nhánh `develop`): bản port Video Director của chiphoton sang DSH 0.2.2-rc.3, tên npm `@elixir03/dsh-video-director` 0.1.0. Đã qua typecheck, 564 test, 22 bài kiểm tra API DSH, và mở được canvas trong DSH 0.2.2-rc.3 thật. Chưa thử tạo media thật / chat agent / Windows. Chờ user build + `npm.cmd publish`.
 - `@elixir03/dsh-browser-playwright` 0.1.0 đã được user publish lên npm (15/12/2026).
+- Plugin mới `@elixir03/dsh-remote-web` 0.1.0 (user đã duyệt, có gửi mail): thay icon/tiến trình `dsh web` riêng của user. Chạy trong app desktop, mở cổng cố định `127.0.0.1:3080` cho cloudflared (đổi Host/Origin cùng nguồn sang loopback), gửi mail link đăng nhập mỗi lần mở app qua SMTP Gmail, công tắc "Truy cập từ xa" ở Settings → General. Link mở từ mail được "nảy" lại cùng nguồn nên không còn 401 do cookie SameSite=Strict. Mã nguồn hiện CHỈ ở scratchpad (`dsh-remote-web/`), chưa có repo — chờ user chốt nơi lưu. Đã test: 5 unit test, E2E Chromium với DSH 0.2.2-rc.3 thật (401 khi chưa đăng nhập, link từ trang khác → 200, reload 200, websocket ổn, cross-site → 403, công tắc tắt/mở cổng, mail tới SMTP giả). Chưa test trên Windows/app desktop thật/Gmail thật.
 
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
