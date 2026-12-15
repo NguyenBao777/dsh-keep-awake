@@ -49,6 +49,16 @@
 
 - Kiểm tra DSH 0.3.0-rc.2 (15/12/2026, user có máy mới cài bản này): keep-awake 0.3.0 cài + chạy được (hàng General hiện, helper chạy); browser-playwright 0.1.0 cài được (engines `<0.3.0` vẫn nhận bản rc, sẽ bị chặn khi ra 0.3.0 chính thức; chức năng chưa thử với model); video-director 0.1.0 bị từ chối (engines khóa đúng 0.2.2-rc.3); remote-web phải sửa (0.3 bỏ `connection.authenticatedUrl`, link lấy qua event `webserver/entry-url`, đợi plugin token khởi động) — đã sửa, test E2E pass trên 0.3.0-rc.2, push `dsh-remote-control`.
 
+- Trạng thái 15/12/2026 cuối ngày:
+  - `@elixir03/dsh-remote-control` 0.1.0 ĐÃ publish (repo `NguyenBao777/dsh-remote-control`, `develop` @ `15ba4cc`): form cấu hình trong Settings → General, mọi field volatile, chạy DSH 0.2.2-rc.3 + 0.3.0-rc.2.
+  - `@elixir03/dsh-video-director` 0.2.0 (DSH 0.3.0-rc.2) đã push `develop` @ `15ea758` (đã merge 0.1.1 sửa title bar Windows của phiên khác); user đang build/publish. Máy DSH 0.2.2 dùng 0.1.1.
+  - `@elixir03/dsh-browser-playwright` 0.2.0 (deps 0.3.0-rc.2, engines `>=0.3.0-0 <0.4.0`) chỉ có ở scratchpad, CHƯA có repo — đã hỏi user có tạo repo `dsh-browser-playwright` không, chưa trả lời.
+- VIỆC TIẾP THEO (user yêu cầu, làm khi quota reset): viết lại remote-control bằng TypeScript cho đồng bộ keep-awake:
+  - `src/*.ts` (index, proxy, mail) build ra `lib/` bằng `tsc` (giống keep-awake: `tsconfig.build.json`, script `build`, `type-check`, `check:lib`), commit `lib/`.
+  - Giữ nguyên hành vi + API config (id `remote-control`, các field volatile), giữ `client/client.js` viết tay.
+  - Test: chuyển `test/proxy.test.js` sang vitest hoặc giữ `node --test` trên `lib/`; chạy lại E2E Chromium trên DSH 0.2.2-rc.3 và 0.3.0-rc.2 (script mẫu ở scratchpad: `rw-e2e-030.cjs`, `rw-toggle-030.cjs`, `rc-form.cjs`).
+  - Tăng version 0.1.1, hướng dẫn user `npm.cmd run build` rồi `npm.cmd publish --access public`.
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
