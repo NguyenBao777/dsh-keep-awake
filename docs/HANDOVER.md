@@ -43,6 +43,9 @@
 
 - Lỗi 401 trên bản web (deepseekharness.elixirdev.click qua Cloudflare Tunnel, 1 replica): KHÔNG liên quan keep-awake. Nguyên nhân đã tái hiện bằng Chromium + DSH 0.2.2-rc.3 thật: cookie đăng nhập DSH là `SameSite=Strict`; mở link `?token=` từ trang khác (Gmail) → cookie được lưu nhưng không được gửi trong lượt điều hướng đó và các lần reload của nó → 401. Gõ địa chỉ trực tiếp (không token) → 200, reload → 200. Cách tránh: sau khi mở link một lần, mở lại bằng cách gõ địa chỉ / bookmark.
 
+- Repo riêng `NguyenBao777/dsh-video-director` (private, nhánh `develop`): bản port Video Director của chiphoton sang DSH 0.2.2-rc.3, tên npm `@elixir03/dsh-video-director` 0.1.0. Đã qua typecheck, 564 test, 22 bài kiểm tra API DSH, và mở được canvas trong DSH 0.2.2-rc.3 thật. Chưa thử tạo media thật / chat agent / Windows. Chờ user build + `npm.cmd publish`.
+- `@elixir03/dsh-browser-playwright` 0.1.0 đã được user publish lên npm (15/12/2026).
+
 ## Quyết định kỹ thuật vừa chốt
 - Xem Decision Log trong `docs/FRS.md`.
 
